@@ -1,0 +1,6 @@
+{
+  "name": "Rorno — WPF Studio & Rebuild",
+  "description": "Интерактивный прототип и полный набор исходников настольного приложения Rorno (.NET Framework 4.7.2, WPF, MVVM, SQLite).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

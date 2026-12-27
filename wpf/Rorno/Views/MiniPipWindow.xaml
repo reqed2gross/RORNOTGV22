@@ -1,0 +1,80 @@
+<Window x:Class="Rorno.Views.MiniPipWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rorno PiP"
+        Icon="pack://application:,,,/Resources/rorno.ico"
+        Width="384"
+        Height="216"
+        MinWidth="240"
+        MinHeight="135"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        ResizeMode="CanResizeWithGrip"
+        Topmost="True"
+        Background="#0A0A0C"
+        ShowInTaskbar="False">
+    <Border BorderBrush="#33FFFFFF" BorderThickness="1" Background="#0A0A0C">
+        <Grid MouseLeftButtonDown="PipRoot_MouseLeftButtonDown"
+              MouseEnter="PipRoot_MouseEnter"
+              MouseLeave="PipRoot_MouseLeave">
+            <MediaElement x:Name="PipMedia"
+                          LoadedBehavior="Manual"
+                          UnloadedBehavior="Manual"
+                          Stretch="Uniform"
+                          MediaEnded="PipMedia_MediaEnded"
+                          MediaOpened="PipMedia_MediaOpened" />
+
+            <!-- Hover HUD -->
+            <Grid x:Name="PipHud" Opacity="0">
+                <Border VerticalAlignment="Top"
+                        Background="#B8000000"
+                        Padding="10,6">
+                    <Grid>
+                        <TextBlock x:Name="PipTitleText"
+                                   Text="PiP"
+                                   Foreground="#F4F4F6"
+                                   FontFamily="Consolas"
+                                   FontSize="11.5"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,0,70,0" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="PipMuteBtn"
+                                    Content="♪"
+                                    Width="26"
+                                    Height="24"
+                                    Margin="0,0,4,0"
+                                    Background="#22FFFFFF"
+                                    BorderBrush="#44FFFFFF"
+                                    Foreground="#FFFFFF"
+                                    Cursor="Hand"
+                                    ToolTip="Звук"
+                                    Click="PipMute_Click" />
+                            <Button x:Name="PipPlayBtn"
+                                    Content="⏸"
+                                    Width="26"
+                                    Height="24"
+                                    Margin="0,0,4,0"
+                                    Background="#22FFFFFF"
+                                    BorderBrush="#44FFFFFF"
+                                    Foreground="#FFFFFF"
+                                    Cursor="Hand"
+                                    ToolTip="Пауза / Воспроизведение"
+                                    Click="PipPlay_Click" />
+                            <Button Content="✕"
+                                    Width="26"
+                                    Height="24"
+                                    Background="#44E11D48"
+                                    BorderBrush="#88E11D48"
+                                    Foreground="#FFFFFF"
+                                    Cursor="Hand"
+                                    ToolTip="Закрыть мини-плеер"
+                                    Click="PipClose_Click" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
